@@ -4,24 +4,31 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/majority-element/
-// Solved on: 2026-11-05T13:32:01.368Z
+// Solved on: 2026-12-04T07:05:55.870Z
 
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
 
-        unordered_map<int, int> freq;
+        int candidate = 0 ; 
+        int count = 0 ;
 
-        for (int i = 0; i < nums.size(); i++) {
-            freq[nums[i]]++;
+        for ( int i = 0 ; i < nums.size() ; i++){
+            if(count == 0 )
+            candidate = nums[i];
+
+            if(nums[i] == candidate) {
+                count++ ; 
+            }else count-- ; 
+
         }
 
-        for (auto it : freq) {
-            if (it.second > nums.size() / 2) {
-                return it.first;
-            }
+        int freq = 0 ; 
+        for (int i = 0 ; i < nums.size() ; i++){
+            if (nums[i] == candidate ) freq++ ; 
         }
+        if(freq > nums.size() / 2) return candidate ; 
 
-        return -1;
+        return -1 ; 
     }
 };

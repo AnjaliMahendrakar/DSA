@@ -4,7 +4,7 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/maximum-subarray/
-// Solved on: 2026-12-05T15:16:40.704Z
+// Solved on: 2026-12-05T15:17:23.106Z
 
 class Solution {
 public:
@@ -15,7 +15,7 @@ public:
         for ( int i = 0 ; i < nums.size(); i++){
             sum += nums[i]; 
             
-            if(sum > maxi) maxi = sum ; 
+            maxi = max(maxi , sum ); 
 
             if(sum < 0) sum = 0 ; 
 

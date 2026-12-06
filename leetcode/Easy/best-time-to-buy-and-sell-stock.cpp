@@ -4,7 +4,7 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
-// Solved on: 2026-11-06T18:15:41.730Z
+// Solved on: 2026-12-06T14:22:51.387Z
 
 class Solution {
 public:

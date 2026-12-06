@@ -4,29 +4,28 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
-// Solved on: 2026-12-06T14:22:51.387Z
+// Solved on: 2026-12-06T15:17:39.411Z
 
 class Solution {
 public:
     int maxProfit(vector<int>& prices) {
 
-        int minPrice = prices[0];
-        int maxProfit = 0;
+        int n = prices.size();
 
-        for (int i = 1; i < prices.size(); i++) {
+        if(n < 2) return 0;
 
-            if (prices[i] < minPrice) {
-                minPrice = prices[i];
-            }
-            else {
-                int profit = prices[i] - minPrice;
+        int currSum = 0;
+        int maxi = 0;
 
-                if (profit > maxProfit) {
-                    maxProfit = profit;
-                }
-            }
+        for(int i = 1; i < n; i++) {
+
+            int diff = prices[i] - prices[i-1];
+
+            currSum = max(diff, currSum + diff);
+
+            maxi = max(maxi, currSum);
         }
 
-        return maxProfit;
+        return maxi;
     }
 };

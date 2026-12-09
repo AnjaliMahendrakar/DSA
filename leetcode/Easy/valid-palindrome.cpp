@@ -4,34 +4,33 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/valid-palindrome/
-// Solved on: 2026-12-09T05:37:44.756Z
+// Solved on: 2026-12-09T08:40:27.451Z
+
 
 class Solution {
 public:
     bool isPalindrome(string s) {
 
-        string clean = "" ; 
-        
+        int left = 0;
+        int right = s.size() - 1;
 
-        for ( int i = 0 ; i < s.size() ; i++){
-            if(isalnum(s[i])) {
-                clean += tolower(s[i]) ; 
-                
+        while (left < right) {
+            if (!isalnum(s[left])) {
+                left++;
+            }
+            else if (!isalnum(s[right])) {
+                right--;
+            }
+            else {
+                if (tolower(s[left]) != tolower(s[right])) {
+                    return false;
+                }
+
+                left++;
+                right--;
             }
         }
 
-        int left = 0 ; 
-        int right = clean.size() - 1 ;
-
-        while(left < right ) {
-            if(clean[left] != clean[right]) {
-                return false ; 
-            }
-            left ++ ; 
-            right -- ; 
-        }
-
-        return true  ; 
-        
+        return true;
     }
 };

@@ -4,20 +4,36 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/squares-of-a-sorted-array/
-// Solved on: 2026-12-09T13:00:49.856Z
+// Solved on: 2026-12-09T14:03:09.113Z
 
 class Solution {
 public:
     vector<int> sortedSquares(vector<int>& nums) {
 
-        vector <int> arr ; 
+        int n = nums.size() ; 
+        vector <int> arr(n) ; 
 
-        for ( int i = 0 ; i < nums.size() ; i++){
-            arr.push_back(nums[i] * nums[i]);
-           
+        int left = 0 ; 
+        int right = n - 1 ;
+        int index = n - 1 ;  
+
+        while ( left <= right){
+            if(abs(nums[left]) > abs(nums[right])){
+                arr[index] = nums[left] * nums[left] ; 
+                left ++ ; 
+            }
+            else{
+                arr[index] = nums[right] * nums[right] ; 
+                right-- ; 
+            }
+            index -- ; 
+
+
         }
-        sort(arr.begin() , arr.end()) ; 
         return arr ; 
+
+
+
         
     }
 };

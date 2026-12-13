@@ -4,26 +4,24 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/remove-element/
-// Solved on: 2026-12-13T17:14:16.187Z
+// Solved on: 2026-12-13T17:19:34.162Z
 
 class Solution {
 public:
     int removeElement(vector<int>& nums, int val) {
 
-        vector <int> arr;
+        int pointer = 0;
 
-        for(int i = 0 ; i < nums.size() ; i++){
+        for(int i = 0; i < nums.size(); i++) {
+
             if(nums[i] != val) {
-                arr.push_back(nums[i]) ; 
+                nums[pointer] = nums[i];
+                pointer++;
             }
         }
 
-        for(int i = 0; i < arr.size(); i++) {
-            nums[i] = arr[i];
-        }
-
-        int n = arr.size() ; 
-        return n ; 
-        
+        return pointer;
     }
-};
+}; 
+        
+    

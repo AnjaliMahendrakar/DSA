@@ -4,7 +4,7 @@
 // Language: cpp
 // Verdict: Accepted
 // URL: https://leetcode.com/problems/container-with-most-water/
-// Solved on: 2026-12-29T00:16:32.609Z
+// Solved on: 2026-12-29T00:16:51.827Z
 
 class Solution {
 public:
